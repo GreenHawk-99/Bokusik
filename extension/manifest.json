@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Bokusik Discord Presence",
+  "version": "1.0",
+  "description": "Shows YouTube and YouTube Music activity on Discord.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/BokiCompanion-16.png",
+      "19": "icons/BokiCompanion-19.png",
+      "32": "icons/BokiCompanion-32.png",
+      "48": "icons/BokiCompanion-48.png",
+      "128": "icons/BokiCompanion-128.png"
+    }
+  },
+  "host_permissions": [
+    "http://127.0.0.1:5000/*",
+    "http://localhost/*",
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/BokiCompanion-16.png",
+    "19": "icons/BokiCompanion-19.png",
+    "32": "icons/BokiCompanion-32.png",
+    "48": "icons/BokiCompanion-48.png",
+    "128": "icons/BokiCompanion-128.png"
+  },
+  "author": "Bokusik Team",
+  "homepage_url": "https://github.com/yourusername/Bokusik"
+}
