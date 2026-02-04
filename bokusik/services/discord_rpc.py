@@ -2,7 +2,7 @@ import logging
 import time
 from urllib.parse import urlparse
 
-from pypresence import Presence, ActivityType
+from pypresence import Presence, ActivityType, StatusDisplayType
 
 from bokusik.utils.config import Config
 
@@ -140,14 +140,17 @@ class DiscordRPCService:
             # Note: Discord has a limit of 128 characters for these fields
 
             kwargs = {
+                "activity_type": ActivityType.LISTENING,
+                "status_display_type": StatusDisplayType.NAME,
+                "name": service_name,
                 "details": song[:128],
                 "state": f"by {artist}"[:128],
                 "large_image": "bokicompanion_text",
+                "large_text": "Boki Companion",
                 "small_image": service_asset,
                 "small_text": service_name,  # Tooltip for a small image
                 "start": self.start_timestamp,
                 "end": self.end_timestamp,
-                "activity_type": ActivityType.LISTENING
             }
 
             if url and url.startswith(("http://", "https://")):
